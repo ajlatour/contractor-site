@@ -1,4 +1,10 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, logHandlers, memoryCache } from 'astro/config';
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+    cache: {
+        provider: memoryCache(),
+    },
+    routeRules: {
+        '/blog/[...path]': { maxAge: 300, swr: 60 },
+    },
+})
